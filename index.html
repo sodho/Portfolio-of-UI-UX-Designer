@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | UI/UX Designer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        /* Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes float-slower {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes progress-animation {
+            from { width: 0; }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
+        }
+        
+        @keyframes particles {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+        }
+        
+        @keyframes section-appear {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes slide-in {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scale-in {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes slide-in-left {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slide-in-right {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes wave-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(6, 182, 212, 0.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float-buttons {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes dash-move {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 100; }
+        }
+        
+        @keyframes chart-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes particleFloat {
+            0% { 
+                transform: translate(0, 0); 
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+            }
+            90% { 
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)); 
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rippleEffect {
+            to {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes logo-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Element animations */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-float-slow {
+            animation: float-slow 8s ease-in-out infinite;
+        }
+        
+        .animate-float-slower {
+            animation: float-slower 10s ease-in-out infinite;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+        
+        .animate-progress {
+            animation: progress-animation 1.5s ease-out forwards;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        
+        .animate-spin-reverse-slow {
+            animation: spin 20s linear infinite reverse;
+        }
+        
+        .animate-wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        .animate-pulse-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-section {
+            animation: section-appear 0.8s ease-out forwards;
+        }
+        
+        .animate-slide-in {
+            animation: slide-in 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-in {
+            animation: fade-in 0.8s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scale-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .animate-slide-in-left {
+            animation: slide-in-left 0.8s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slide-in-right 0.8s ease-out forwards;
+        }
+        
+        .animate-wave-pulse {
+            animation: wave-pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-float-buttons {
+            animation: float-buttons 3s ease-in-out infinite;
+        }
+        
+        .animate-gradient-move {
+            animation: gradient-move 4s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        .animate-chart-pulse {
+            animation: chart-pulse 3s ease-in-out infinite;
+        }
+        
+        .animate-logo-pulse {
+            animation: logo-pulse 3s ease-in-out infinite;
+        }
+        
+        /* Custom classes */
+        .portfolio-item:hover .transform {
+            transform: scale(1.05);
+        }
+        
+        .process-step {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-10px) translateZ(10px);
+        }
+        
+        .process-step:before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            width: 30px;
+            height: 2px;
+            background: #06b6d4;
+            display: none;
+        }
+        
+        .process-step:nth-child(odd):before {
+            right: -15px;
+            display: block;
+        }
+        
+        .process-step:nth-child(even):before {
+            left: -15px;
+            display: block;
+        }
+        
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .font-raleway {
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #06b6d4;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-text:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-text:hover:after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .heading-bar {
+            width: 0;
+            height: 2px;
+            background: #06b6d4;
+            margin: 0 auto;
+            transition: width 0.8s ease;
+        }
+        
+        .perspective-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.3s ease;
+        }
+        
+        .perspective-card:hover {
+            transform: translateZ(10px);
+        }
+        
+        /* Enhanced Button Animations */
+        .action-btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center;
+        }
+        
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(6, 182, 212, 0.8) 0%, 
+                rgba(59, 130, 246, 0.8) 25%, 
+                rgba(139, 92, 246, 0.8) 50%, 
+                rgba(59, 130, 246, 0.8) 75%, 
+                rgba(6, 182, 212, 0.8) 100%);
+            background-size: 200% 100%;
+            transition: all 0.6s ease;
+            z-index: -1;
+            opacity: 0;
+            transform: translateX(0);
+        }
+        
+        .action-btn:hover::before {
+            transform: translateX(-50%);
+            opacity: 1;
+        }
+        
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .action-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .filled-btn {
+            background: linear-gradient(45deg, #06b6d4, #3b82f6, #8b5cf6);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+            color: white;
+        }
+        
+        .outline-btn {
+            background: transparent;
+            border: 2px solid #06b6d4;
+            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+        }
+        
+        .outline-btn:hover {
+            color: white;
+            border-color: transparent;
+        }
+        
+        /* Particle animation for buttons */
+        .btn-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .btn-ripple {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleEffect 0.6s ease-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .logo {
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.1);
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #06b6d4;
+            opacity: 0;
+        }
+        
+        .profile-frame {
+            border: 4px solid;
+            border-image: linear-gradient(45deg, #06b6d4, #8b5cf6) 1;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+            transition: all 0.5s ease;
+        }
+        
+        .profile-frame:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02) translateZ(10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        }
+        
+        .section-divider {
+            background: linear-gradient(to right, transparent, #06b6d4, transparent);
+            height: 2px;
+        }
+        
+        .form-field {
+            color: white !important;
+            background: rgba(55, 65, 81, 0.5) !important;
+            border: 1px solid #4a5568 !important;
+        }
+        
+        .form-field::placeholder {
+            color: #a0aec0 !important;
+        }
+        
+        .form-field:focus {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3) !important;
+            outline: none;
+        }
+        
+        .fintech-dashboard {
+            background: linear-gradient(-45deg, #06b6d4, #3b82f6, #8b5cf6, #06b6d4);
+            background-size: 400% 400%;
+            animation: gradient-move 8s ease infinite;
+        }
+        
+        .design-expertise .skill-bar {
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            background-size: 200% 100%;
+            animation: gradient-move 3s ease infinite;
+        }
+        
+        .tech-skills .skill-bar {
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            background-size: 200% 100%;
+            animation: gradient-move 3s ease infinite;
+        }
+        
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(#06b6d4 1px, transparent 1px),
+                linear-gradient(90deg, #06b6d4 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .circuit-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .circuit-line {
+            stroke: #06b6d4;
+            stroke-width: 1;
+            stroke-dasharray: 5;
+            animation: dash-move 1s linear infinite;
+        }
+        
+        .chart-icon {
+            animation: chart-pulse 3s ease-in-out infinite;
+        }
+        
+        .stats-bar {
+            position: relative;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .stats-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--width);
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            animation: progress-animation 1.5s ease-out forwards;
+        }
+        
+        .process-icon {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover .process-icon {
+            transform: translateZ(10px) rotate(5deg);
+        }
+        
+        .process-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .process-card:hover {
+            transform: translateY(-10px) translateZ(10px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        /* Profile image styles */
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-frame:hover .profile-img {
+            transform: scale(1.05);
+        }
+        
+        .profile-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(139, 92, 246, 0.3));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+        
+        .profile-frame:hover .profile-overlay {
+            opacity: 1;
+        }
+        
+        .profile-overlay i {
+            color: white;
+            font-size: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .profile-frame:hover .profile-overlay i {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-white font-poppins overflow-x-hidden">
+    <!-- Animated Background -->
+    <div id="vanta-bg" class="fixed top-0 left-0 w-full h-full z-0"></div>
+    
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-gray-900 z-50 flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative w-32 h-32 mb-8">
+            <div class="absolute inset-0 rounded-full border-t-4 border-cyan-500 border-l-4 animate-spin-slow"></div>
+            <div class="absolute inset-4 rounded-full border-r-4 border-purple-500 border-b-4 animate-spin-reverse-slow"></div>
+            <div class="absolute inset-8 flex items-center justify-center">
+                <div class="bg-gray-800 border-2 border-cyan-500 rounded-full w-16 h-16 flex items-center justify-center text-cyan-400 text-2xl">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+            </div>
+        </div>
+        <h2 class="text-2xl font-bold tracking-wider">Loading Portfolio</h2>
+        <div class="w-64 h-1 bg-gray-700 rounded-full mt-6 overflow-hidden">
+            <div id="loader-bar" class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full w-0"></div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-4 backdrop-blur-md bg-black/30">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider logo animate-logo-pulse">
+                <span class="text-cyan-400">A</span>LEX
+            </a>
+            
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="nav-link hover:text-cyan-400 transition-all">Home</a>
+                <a href="#about" class="nav-link hover:text-cyan-400 transition-all">About</a>
+                <a href="#portfolio" class="nav-link hover:text-cyan-400 transition-all">Portfolio</a>
+                <a href="#skills" class="nav-link hover:text-cyan-400 transition-all">Skills</a>
+                <a href="#contact" class="nav-link hover:text-cyan-400 transition-all">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#" class="p-2 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                    <i class="fab fa-dribbble text-cyan-400"></i>
+                </a>
+                <a href="#" class="p-2 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                    <i class="fab fa-behance text-cyan-400"></i>
+                </a>
+                <button id="mobile-menu" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-nav" class="absolute top-full left-0 w-full bg-gray-800/90 backdrop-blur-md hidden md:hidden py-4">
+            <div class="container mx-auto px-4 flex flex-col space-y-4">
+                <a href="#home" class="nav-link hover:text-cyan-400 transition-all">Home</a>
+                <a href="#about" class="nav-link hover:text-cyan-400 transition-all">About</a>
+                <a href="#portfolio" class="nav-link hover:text-cyan-400 transition-all">Portfolio</a>
+                <a href="#skills" class="nav-link hover:text-cyan-400 transition-all">Skills</a>
+                <a href="#contact" class="nav-link hover:text-cyan-400 transition-all">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen relative z-10 flex items-center pt-16 pb-24">
+        <div class="container mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <div class="relative">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                        <span class="block animate-slide-in opacity-0" style="animation-delay: 0.2s">Designing</span>
+                        <span class="text-cyan-400 hero-text animate-slide-in opacity-0" style="animation-delay: 0.4s">Digital</span>
+                        <span class="block animate-slide-in opacity-0" style="animation-delay: 0.6s">Experiences</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-300 max-w-lg animate-fade-in opacity-0" style="animation-delay: 0.8s">
+                        I create immersive user experiences and beautiful interfaces that solve real problems.
+                    </p>
+                    <div class="flex flex-wrap gap-4 animate-fade-in opacity-0" style="animation-delay: 1s">
+                        <a href="#portfolio" id="view-work-btn" class="px-8 py-3 rounded-full font-semibold transition-all action-btn filled-btn animate-float-buttons">
+                            View Work
+                        </a>
+                        <a href="#contact" id="contact-btn" class="px-8 py-3 rounded-full font-semibold transition-all action-btn outline-btn animate-float-buttons">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 animate-float">
+                    <div class="absolute w-full h-full bg-cyan-500/20 rounded-full animate-pulse"></div>
+                    <div class="absolute w-full h-full rounded-full border-4 border-cyan-500 animate-spin-slow" style="animation-duration: 20s;"></div>
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <div class="profile-frame w-48 h-48 md:w-56 md:h-56 overflow-hidden relative group animate-scale-in opacity-0" style="animation-delay: 0.8s">
+                            <div class="profile-overlay">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <img src="profile.jpeg" 
+                                 alt="Alex Morgan - UI/UX Designer" 
+                                 class="profile-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute bottom-10 left-10 w-8 h-8 rounded-full bg-cyan-500/20 animate-float-slow"></div>
+        <div class="absolute top-20 right-20 w-6 h-6 rounded-full bg-purple-500/20 animate-float-slower"></div>
+        <div class="absolute top-1/3 left-1/4 w-4 h-4 rounded-full bg-amber-500/20 animate-float-slow"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 section-title animate-slide-in opacity-0">About Me</h2>
+                <div class="section-divider w-40 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-2/5 mb-10 md:mb-0 flex justify-center">
+                    <div class="relative">
+                        <div class="profile-frame w-64 h-80 overflow-hidden relative group animate-slide-in-left opacity-0">
+                            <div class="profile-overlay">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img src="profile.jpeg" 
+                                 alt="Alex Morgan - Professional Designer" 
+                                 class="profile-img">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-3/5 md:pl-16">
+                    <h3 class="text-3xl font-bold mb-6 animate-fade-in opacity-0" style="animation-delay: 0.3s">Hello, I'm Alex Morgan</h3>
+                    <p class="mb-6 text-gray-300 animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                        I'm a UI/UX & Product Designer with over 7 years of experience creating digital products that users love. My design philosophy centers on creating intuitive, accessible, and delightful experiences.
+                    </p>
+                    <p class="mb-8 text-gray-300 animate-fade-in opacity-0" style="animation-delay: 0.5s">
+                        I've worked with startups and Fortune 500 companies across various industries, helping them transform complex problems into elegant solutions. My approach combines user-centered design principles with cutting-edge visual aesthetics.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all group animate-fade-in opacity-0" style="animation-delay: 0.6s">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4 group-hover:bg-cyan-500/20 transition-all">
+                                <i class="fas fa-palette text-cyan-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">UI/UX Design</h4>
+                                <p class="text-sm text-gray-400">Interface & Experience</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all group animate-fade-in opacity-0" style="animation-delay: 0.7s">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4 group-hover:bg-cyan-500/20 transition-all">
+                                <i class="fas fa-mobile-alt text-cyan-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Product Design</h4>
+                                <p class="text-sm text-gray-400">Digital Products</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all group animate-fade-in opacity-0" style="animation-delay: 0.8s">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4 group-hover:bg-cyan-500/20 transition-all">
+                                <i class="fas fa-paint-brush text-cyan-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Branding</h4>
+                                <p class="text-sm text-gray-400">Identity & Strategy</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition-all group animate-fade-in opacity-0" style="animation-delay: 0.9s">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4 group-hover:bg-cyan-500/20 transition-all">
+                                <i class="fas fa-rocket text-cyan-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Prototyping</h4>
+                                <p class="text-sm text-gray-400">Interactive Models</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" id="download-resume" class="px-8 py-3 rounded-full font-semibold transition-all action-btn outline-btn inline-flex items-center group animate-float-buttons animate-fade-in opacity-0" style="animation-delay: 1s">
+                        Download Resume
+                        <i class="fas fa-download ml-2 transform group-hover:translate-y-1 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 relative z-10 bg-black/20">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 section-title animate-slide-in opacity-0">Featured Work</h2>
+                <p class="max-w-2xl mx-auto text-gray-400 animate-fade-in opacity-0" style="animation-delay: 0.2s">Explore my latest design projects showcasing my expertise in UI/UX design, branding, and interactive experiences.</p>
+                <div class="section-divider w-40 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 - Fintech Dashboard -->
+                <div class="portfolio-item group animate-fade-in opacity-0" style="animation-delay: 0.3s">
+                    <div class="project-card relative overflow-hidden rounded-xl h-80 border border-gray-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                        <div class="absolute inset-0 fintech-dashboard"></div>
+                        
+                        <div class="circuit-pattern"></div>
+                        
+                        <svg class="circuit-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path class="circuit-line" d="M0,20 L100,20" />
+                            <path class="circuit-line" d="M20,0 L20,100" />
+                            <path class="circuit-line" d="M40,0 L40,100" />
+                            <path class="circuit-line" d="M60,0 L60,100" />
+                            <path class="circuit-line" d="M80,0 L80,100" />
+                            <path class="circuit-line" d="M0,40 L100,40" />
+                            <path class="circuit-line" d="M0,60 L100,60" />
+                            <path class="circuit-line" d="M0,80 L100,80" />
+                        </svg>
+                        
+                        <div class="absolute inset-0 flex flex-col items-center justify-center z-20 p-6">
+                            <i class="fas fa-chart-line text-white text-6xl mb-4 animate-bounce-slow"></i>
+                            <h3 class="text-2xl font-bold text-white text-center">Fintech Dashboard</h3>
+                            <p class="text-gray-300 mt-2 text-center">Financial analytics platform</p>
+                        </div>
+                        
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-cyan-500 rounded-full text-xs">UI/UX Design</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-30 translate-y-4 group-hover:translate-y-0">
+                            <button class="px-6 py-3 rounded-full font-semibold action-btn filled-btn">
+                                View Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-item group animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                    <div class="project-card relative overflow-hidden rounded-xl h-80 border border-gray-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                        <div class="absolute inset-0 bg-amber-500/10 transform scale-110 group-hover:scale-100 transition-all duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i class="fas fa-shopping-bag text-white text-6xl mb-4"></i>
+                                <h3 class="text-xl font-bold text-white">Eco Fashion App</h3>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6 z-20">
+                            <h3 class="text-xl font-bold mb-2">Eco Fashion App</h3>
+                            <p class="text-gray-300">Sustainable shopping experience</p>
+                        </div>
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-cyan-500 rounded-full text-xs">Mobile Design</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-30 translate-y-4 group-hover:translate-y-0">
+                            <button class="px-6 py-3 rounded-full font-semibold action-btn filled-btn">
+                                View Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-item group animate-fade-in opacity-0" style="animation-delay: 0.5s">
+                    <div class="project-card relative overflow-hidden rounded-xl h-80 border border-gray-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                        <div class="absolute inset-0 bg-emerald-500/10 transform scale-110 group-hover:scale-100 transition-all duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i class="fas fa-heartbeat text-white text-6xl mb-4"></i>
+                                <h3 class="text-xl font-bold text-white">Health Tracker</h3>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-6 z-20">
+                            <h3 class="text-xl font-bold mb-2">Health Tracker</h3>
+                            <p class="text-gray-300">Wellness monitoring system</p>
+                        </div>
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-cyan-500 rounded-full text-xs">Product Design</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-30 translate-y-4 group-hover:translate-y-0">
+                            <button class="px-6 py-3 rounded-full font-semibold action-btn filled-btn">
+                                View Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="#" id="view-all-btn" class="px-8 py-3 rounded-full font-semibold transition-all action-btn outline-btn inline-flex items-center group shadow-lg shadow-cyan-500/10 animate-float-buttons animate-fade-in opacity-0" style="animation-delay: 0.6s">
+                    View All Projects
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-all"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 section-title animate-slide-in opacity-0">Design Skills</h2>
+                <p class="max-w-2xl mx-auto text-gray-400 animate-fade-in opacity-0" style="animation-delay: 0.2s">A blend of creative design skills and technical expertise.</p>
+                <div class="section-divider w-40 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Design Skills -->
+                <div class="animate-fade-in opacity-0" style="animation-delay: 0.3s">
+                    <h3 class="text-2xl font-bold mb-8 text-center">Design Expertise</h3>
+                    <div class="space-y-6 design-expertise">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>UI/UX Design</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Wireframing & Prototyping</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Interaction Design</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Brand Identity</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technical Skills -->
+                <div class="animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                    <h3 class="text-2xl font-bold mb-8 text-center">Technical Skills</h3>
+                    <div class="space-y-6 tech-skills">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Figma</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Adobe Creative Suite</span>
+                                <span>94%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>HTML/CSS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span>Webflow</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full animate-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Process Section -->
+    <section id="process" class="py-20 relative z-10 bg-black/20">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 section-title animate-slide-in opacity-0">Design Process</h2>
+                <p class="max-w-2xl mx-auto text-gray-400 animate-fade-in opacity-0" style="animation-delay: 0.2s">My systematic approach to creating exceptional user experiences.</p>
+                <div class="section-divider w-40 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-cyan-500 to-purple-500 z-0 hidden md:block"></div>
+                    
+                    <!-- Process Steps -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Step 1 -->
+                        <div class="process-step md:text-right md:pr-16 animate-fade-in opacity-0" style="animation-delay: 0.3s">
+                            <div class="process-card p-6 rounded-2xl">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white text-2xl mb-4 ml-auto md:mr-0 mx-auto process-icon">
+                                    <i class="fas fa-search animate-pulse-icon"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Research</h3>
+                                <p class="text-gray-400">Understanding user needs, market trends, and business goals through comprehensive research.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="process-step md:text-left md:pl-16 md:mt-40 animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                            <div class="process-card p-6 rounded-2xl">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white text-2xl mb-4 mx-auto process-icon">
+                                    <i class="fas fa-pencil-ruler animate-pulse-icon"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Wireframing</h3>
+                                <p class="text-gray-400">Creating structural layouts and user flows to define the product architecture.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="process-step md:text-right md:pr-16 animate-fade-in opacity-0" style="animation-delay: 0.5s">
+                            <div class="process-card p-6 rounded-2xl">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white text-2xl mb-4 ml-auto md:mr-0 mx-auto process-icon">
+                                    <i class="fas fa-paint-brush animate-pulse-icon"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Design</h3>
+                                <p class="text-gray-400">Developing visual interfaces with attention to aesthetics, usability, and brand identity.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="process-step md:text-left md:pl-16 md:mt-40 animate-fade-in opacity-0" style="animation-delay: 0.6s">
+                            <div class="process-card p-6 rounded-2xl">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-amber-500 flex items-center justify-center text-white text-2xl mb-4 mx-auto process-icon">
+                                    <i class="fas fa-code animate-pulse-icon"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Development</h3>
+                                <p class="text-gray-400">Collaborating with developers to ensure accurate implementation of designs.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 5 -->
+                        <div class="process-step md:text-right md:pr-16 animate-fade-in opacity-0" style="animation-delay: 0.7s">
+                            <div class="process-card p-6 rounded-2xl">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-500 to-green-500 flex items-center justify-center text-white text-2xl mb-4 ml-auto md:mr-0 mx-auto process-icon">
+                                    <i class="fas fa-sync-alt animate-pulse-icon"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3">Testing & Iteration</h3>
+                                <p class="text-gray-400">Conducting user testing and refining designs based on feedback and analytics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 section-title animate-slide-in opacity-0">Let's Connect</h2>
+                <p class="max-w-2xl mx-auto text-gray-400 animate-fade-in opacity-0" style="animation-delay: 0.2s">Have a project in mind? Let's collaborate and create something amazing together!</p>
+                <div class="section-divider w-40 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-gray-800/50 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-gray-700 animate-fade-in opacity-0" style="animation-delay: 0.3s">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Get in Touch</h3>
+                        <p class="mb-8 text-gray-300">
+                            I'm currently available for freelance work and full-time positions. Feel free to reach out if you'd like to collaborate or just say hello!
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start p-4 bg-gray-700/30 rounded-xl hover:bg-gray-700/50 transition-all animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                                <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Email</h4>
+                                    <p class="text-gray-400">hello@alexdesign.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-4 bg-gray-700/30 rounded-xl hover:bg-gray-700/50 transition-all animate-fade-in opacity-0" style="animation-delay: 0.5s">
+                                <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Location</h4>
+                                    <p class="text-gray-400">San Francisco, CA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-4 bg-gray-700/30 rounded-xl hover:bg-gray-700/50 transition-all animate-fade-in opacity-0" style="animation-delay: 0.6s">
+                                <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone-alt text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Phone</h4>
+                                    <p class="text-gray-400">+1 (415) 555-0123</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4 mt-8 animate-fade-in opacity-0" style="animation-delay: 0.7s">
+                            <a href="#" class="p-3 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                                <i class="fab fa-dribbble text-cyan-400"></i>
+                            </a>
+                            <a href="#" class="p-3 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                                <i class="fab fa-behance text-cyan-400"></i>
+                            </a>
+                            <a href="#" class="p-3 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                                <i class="fab fa-linkedin-in text-cyan-400"></i>
+                            </a>
+                            <a href="#" class="p-3 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 transition-all">
+                                <i class="fab fa-instagram text-cyan-400"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Send a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="w-full form-field px-4 py-3 rounded-lg transition-all form-field animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" class="w-full form-field px-4 py-3 rounded-lg transition-all form-field animate-fade-in opacity-0" style="animation-delay: 0.5s">
+                            </div>
+                            <div>
+                                <input type="text" placeholder="Subject" class="w-full form-field px-4 py-3 rounded-lg transition-all form-field animate-fade-in opacity-0" style="animation-delay: 0.6s">
+                            </div>
+                            <div>
+                                <textarea placeholder="Your Message" rows="4" class="w-full form-field px-4 py-3 rounded-lg transition-all form-field animate-fade-in opacity-0" style="animation-delay: 0.7s"></textarea>
+                            </div>
+                            <button type="submit" id="send-message-btn" class="w-full px-6 py-3 rounded-lg font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-cyan-500/20 action-btn filled-btn animate-fade-in opacity-0" style="animation-delay: 0.8s">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 relative z-10 border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center animate-fade-in opacity-0" style="animation-delay: 0.3s">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold logo">
+                        <span class="text-cyan-400">A</span>LEX
+                    </a>
+                    <p class="mt-2 text-gray-400">Designing beautiful digital experiences</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-all">
+                        <i class="fab fa-dribbble"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-all">
+                        <i class="fab fa-behance"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-all">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm animate-fade-in opacity-0" style="animation-delay: 0.4s">
+                <p>&copy; 2025 Alex Morgan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Elements -->
+    <div class="fixed bottom-8 right-8 z-50 animate-fade-in opacity-0" style="animation-delay: 1s">
+        <a href="#home" class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white shadow-lg hover:bg-cyan-600 transition-all transform hover:-translate-y-1 animate-bounce-slow">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <script>
+        // Preloader
+        document.addEventListener('DOMContentLoaded', function() {
+            const preloader = document.getElementById('preloader');
+            const loaderBar = document.getElementById('loader-bar');
+            
+            // Simulate loading progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                loaderBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                            initVanta();
+                            initAnimations();
+                        }, 1000);
+                    }, 500);
+                }
+            }, 200);
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu').addEventListener('click', function() {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('#mobile-nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.getElementById('mobile-nav').classList.add('hidden');
+                });
+            });
+        });
+        
+        // Initialize Vanta.js background
+        function initVanta() {
+            VANTA.NET({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 0x0ea5e9,
+                backgroundColor: 0x0a0a0a,
+                points: 14.00,
+                maxDistance: 25.00,
+                spacing: 18.00
+            });
+        }
+        
+        // Initialize animations
+        function initAnimations() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Initialize GSAP animations
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate section headings
+            document.querySelectorAll('.section-title').forEach(title => {
+                gsap.from(title, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 90%',
+                    }
+                });
+            });
+            
+            // Animate all animated elements
+            const animatedElements = document.querySelectorAll('.animate-slide-in, .animate-fade-in, .animate-scale-in, .animate-slide-in-left, .animate-slide-in-right');
+            animatedElements.forEach(el => {
+                gsap.to(el, {
+                    opacity: 1,
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 90%',
+                        once: true
+                    }
+                });
+            });
+            
+            // Animation for progress bars
+            gsap.utils.toArray('.animate-progress').forEach(bar => {
+                gsap.fromTo(bar, 
+                    { width: "0%" }, 
+                    {
+                        width: bar.style.width,
+                        duration: 2,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: bar,
+                            start: "top 90%",
+                            once: true
+                        }
+                    }
+                );
+            });
+            
+            // Button Particle Animation
+            createButtonParticles();
+            
+            // Button hover effect enhancement
+            const buttons = document.querySelectorAll('.action-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    btn.style.setProperty('--x', `${x}px`);
+                    btn.style.setProperty('--y', `${y}px`);
+                    
+                    // Create ripple effect
+                    const ripple = document.createElement('div');
+                    ripple.classList.add('btn-ripple');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    btn.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 1000);
+                });
+            });
+        }
+        
+        function createButtonParticles() {
+            // Get all interactive buttons
+            const buttons = [
+                document.getElementById('view-work-btn'),
+                document.getElementById('contact-btn'),
+                document.getElementById('view-all-btn'),
+                document.getElementById('download-resume'),
+                document.getElementById('send-message-btn')
+            ];
+            
+            // Function to create particles
+            function createParticles(btn, count) {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('btn-particle');
+                    
+                    // Random position
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    
+                    // Random size
+                    const size = 2 + Math.random() * 6;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Random animation
+                    const duration = 2 + Math.random() * 3;
+                    const delay = Math.random() * 2;
+                    const tx = (Math.random() * 40 - 20) + 'px';
+                    const ty = (Math.random() * 40 - 20) + 'px';
+                    
+                    particle.style.setProperty('--tx', tx);
+                    particle.style.setProperty('--ty', ty);
+                    particle.style.animation = `particleFloat ${duration}s ease-in-out ${delay}s infinite`;
+                    
+                    btn.appendChild(particle);
+                }
+            }
+            
+            // Create particles for buttons
+            buttons.forEach(btn => {
+                if (btn) createParticles(btn, 12);
+            });
+        }
+    </script>
+</body>
+</html>
